@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset='utf-8'><title>Guess Game</title>
+<h1>Guess a number from 1 to 100</h1>
+<input id='g' type='number'> <button onclick='check()'>Guess</button>
+<p id='msg'></p>
+<script>
+let secret = Math.floor(Math.random() * 100) + 1;
+let tries = 0;
+function check() {
+  let g = Number(document.getElementById('g').value);
+  tries++;
+  let m = 'Correct! Tries: ' + tries;
+  if (g < secret) m = 'Too low!';
+  else if (g > secret) m = 'Too high!';
+  document.getElementById('msg').textContent = m;
+}
+</script>
